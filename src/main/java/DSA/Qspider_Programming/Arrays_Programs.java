@@ -34,10 +34,77 @@ public class Arrays_Programs {
         return ans;
     }
 
-    public static void main(String[] args) {
-        int[] arr = {1,3,8,6,4,8,6,8};
-        // Result : [8,8,8,1,3,6,4,6]
+    // Q) 107 WAJP to convert String into Char Array by using .toCharArray method:
+    public static char[] toCharArray1(String str) {
+        char[] arr = str.toCharArray();
+        return arr;
+    }
 
-        System.out.println(Arrays.toString(rearrange(arr,8)));
+    // Q) 108 WAJP to convert a String into multiple Strings &
+    // store the SubString in an Array :
+    // eg.---> i/p -> Welcome to Qspiders
+    // o/p --> ["Welcome", "to", "Qspiders"]
+    public static String[] stringToArray(String str) {
+        String[] s = str.split(" ");
+        return s;
+    }
+
+    // Q) 109) WAJP to reverse given String word wise :
+    // i/p --> "Qspiders to Welcome"
+    // o/p --> ["Welcome", "to", "Qspiders"]
+    public static String [] wordWiseReverse(String str) {
+        String[] s = str.split(" ");
+        // Rreverse String Array Logic :
+        int start = 0;
+        int end = s.length-1;
+        while(start<end) {
+            String temp = s[start];
+            s[start] = s[end];
+            s[end] = temp;
+            start++;
+            end--;
+        }
+        return s;
+    }
+
+    // Q) 110 WAJP to reverse each word of given String :
+    // i/p --> "Welcome to Qspiders"
+    // o/p --> "sredipsq ot emoclew";
+    // Helping Method to reverse a Word :
+    public static String reverseWord(char[] arr) {
+        int start = 0;
+        int end = arr.length-1;
+        while (start<end) {
+            char temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+            start++;
+            end--;
+        }
+        String op = new String(arr);
+        return op;
+    }
+    public static String revSentenceWord(String str) {
+        String[] s = str.split(" ");
+        String res = "";
+        for (int i=s.length-1; i>=0; i--) {
+            String curr = s[i].toLowerCase();
+            char[] arr = curr.toCharArray();
+            res += reverseWord(arr) + " ";
+        }
+        return res;
+    }
+
+
+
+    public static void main(String[] args) {
+
+        String str = "Welcome to Qspiders";
+        System.out.println(Arrays.toString(stringToArray(str)));
+        System.out.println(Arrays.toString((wordWiseReverse(str))));
+
+        System.out.println(revSentenceWord(str));
+        System.out.println("sredipsq ot emoclew");
+
     }
 }
